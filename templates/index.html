@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Vulnerability Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Web Vulnerability Scanner</h1>
+    <form method="POST">
+        <label for="url">Target Website URL</label>
+        <input type="url" id="url" name="url" placeholder="https://example.com" required>
+        <button type="submit" class="scan-btn">Start Scan</button>
+    </form>
+    {% if report_ready and scan_summary %}
+        <div class="summary">
+            <h2>Scan Summary</h2>
+            <ul>
+                <li><b>Target URL:</b> {{ scan_summary.scanned_url }}</li>
+                <li><b>Pages Scanned:</b> {{ scan_summary.num_pages }}</li>
+                <li><b>Forms Checked:</b> {{ scan_summary.num_forms }}</li>
+                <li><b>Vulnerabilities Found:</b> {{ scan_summary.num_vulnerable }}</li>
+            </ul>
+            <div class="status success">
+                <p>
+                    Scan complete! <a href="{{ url_for('report') }}">Download PDF Report</a> for details.
+                </p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+</body>
+</html>
